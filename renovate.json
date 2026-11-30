@@ -11,6 +11,7 @@
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
 	"lockFileMaintenance": { "enabled": false },
+	"constraints": { "npm": "^11" },
 	"packageRules": [
 		{
 			"groupName": "pin digests",
