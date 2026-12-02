@@ -1,6 +1,6 @@
 // dprint-ignore-file
 // Harper's own checks of the scaffolded workflows, copied verbatim from
-// HarperFast/harper@v5.4.1 (8aca485cac3e4c23e460c7e73c6e819dd36a3a6c) bin/deploySetupGithubActions.ts
+// HarperFast/harper@v5.4.3 (73fcf61ecbf4c430594e123fc27f4c72f96c289e) bin/deploySetupGithubActions.ts
 // (WorkflowCheck through checkPreviewWorkflowFile), with PREVIEW_TARGET_VARIABLE from
 // utility/previewIdentity.ts. Harper's package `exports` only its main entry point, so these have no
 // supported import path: when a release changes them, refresh this copy from the same lines of it.
@@ -105,9 +105,16 @@ function checkEnvironmentJobs(workflow: any, environment: string, problems: stri
 
 function triggerEvents(triggers: unknown): { names: string[]; config: Record<string, any> } {
 	if (typeof triggers === 'string') return { names: [triggers], config: {} };
-	if (Array.isArray(triggers)) return { names: triggers.map(String), config: {} };
+	if (Array.isArray(triggers)) return { names: triggers.filter((name) => typeof name === 'string'), config: {} };
 	if (triggers && typeof triggers === 'object') return { names: Object.keys(triggers), config: triggers };
 	return { names: [], config: {} };
+}
+
+export function workflowTriggerEvents(content: string): string[] | undefined {
+	const { workflow, error } = parseWorkflow(content);
+	if (error) return undefined;
+	const names = [...new Set(triggerEvents(workflow?.on).names)];
+	return names.length > 0 ? names : undefined;
 }
 
 const HEAD_REPOSITORY = String.raw`github\.event\.pull_request\.head\.repo`;
