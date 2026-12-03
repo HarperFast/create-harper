@@ -13,12 +13,11 @@ graphqlSchema:
   files: 'schema.graphql'
 
 # Runs the Next.js app as a Harper component. The npm scripts run `next build` first, then this
-# component serves the prebuilt `.next` output (`prebuilt: true` below). That holds for the `dev`
-# script too: `harper dev` serves the build the script just made, without hot-module reloading, so an
-# edit shows only after you run the script again. Server-side code (server actions and server components)
-# reads and writes Harper tables directly through the injected `tables` and `transaction` globals —
-# see app/actions.js. Because this plugin owns HTTP routing for the app, there is no `static` or
-# `rest` handler here.
+# component serves the prebuilt `.next` output (`prebuilt: true` below). `harper dev` serves it
+# too, with no hot reloading: an edit shows once you run the `dev` script again. Server-side code
+# (server actions and server components) reads and writes Harper tables directly through the
+# injected `tables` and `transaction` globals — see app/actions.js. Because this plugin owns HTTP
+# routing for the app, there is no `static` or `rest` handler here.
 '@harperfast/nextjs':
   package: '@harperfast/nextjs'
   # Serve a prebuilt `.next` (the npm scripts run `next build` for you) instead of building on
