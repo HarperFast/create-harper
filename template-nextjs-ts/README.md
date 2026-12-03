@@ -123,11 +123,11 @@ your-package-manager-run-here deploy
 
 builds and deploys this directory the same way, as the user you logged in with. It returns once the first node has the release; the response's `restartJobId` is the job that takes it to the others, which `harper get_job id=<restartJobId>` reports on.
 
-It uploads this directory as it is, apart from `node_modules`. Harper doesn't read `.gitignore` when it packs the directory, so `.env` goes to every node, where Next.js loads it when the app starts; `.env.local` and `.env.*.local` go too unless your Harper version leaves them out. Don't keep deploy credentials, such as `HARPER_CLI_USERNAME` and `HARPER_CLI_PASSWORD`, or local-only secrets in those files. `harper login` saves the CLI's login in `~/.harperdb`, outside the project. The workflow's deploys don't carry these files, since its checkout has only what is committed.
+Harper packs this directory for the upload without reading `.gitignore`, so `.env` goes to every node, where Next.js loads it when the app starts. `.env.local` and `.env.*.local` go too, unless your Harper version leaves them out. Don't keep deploy credentials, such as `HARPER_CLI_USERNAME` and `HARPER_CLI_PASSWORD`, or local-only secrets in those files. `harper login` saves the CLI's login in `~/.harperdb`, outside the project. The workflow's deploys upload only what is committed, so env files that exist only on your machine stay out of them.
 
 ### Pull request previews
 
-This template doesn't have pull request previews yet. A preview has the cluster fetch the pull request's commit, which has no `.next` build in it, and building on the cluster currently fails (see the note in [`config.yaml`](./config.yaml)). Don't run `harper preview setup` on this project: a preview deployed that way has no build to serve. With `@harperfast/nextjs` 2.5.2 or later, the release fails to load in the canary and the preview's deploy fails with `Prebuilt mode is enabled, but <app>/.next does not exist`; an earlier version reports success and then serves nothing.
+This template doesn't have pull request previews yet. A preview has the cluster fetch the pull request's commit, which has no `.next` build in it, and building on the cluster currently fails (see the note in [`config.yaml`](./config.yaml)). Don't run `harper preview setup` on this project: a preview deployed that way has no build to serve. On a cluster that loads each release in a canary first, `@harperfast/nextjs` 2.5.2 or later fails that canary, and the preview's deploy fails with `Prebuilt mode is enabled, but <app>/.next does not exist`. Otherwise, or with an earlier version, the deploy reports success and the preview serves nothing.
 
 ### When a run is refused
 
