@@ -123,7 +123,7 @@ your-package-manager-run-here deploy
 
 builds and deploys this directory the same way, as the user you logged in with. It returns once the first node has the release; the response's `restartJobId` is the job that takes it to the others, which `harper get_job id=<restartJobId>` reports on.
 
-Harper packs this directory for the upload without reading `.gitignore`, so `.env` goes to every node, where Next.js loads it when the app starts. `.env.local` and `.env.*.local` go too, unless your Harper version leaves them out. Don't keep deploy credentials, such as `HARPER_CLI_USERNAME` and `HARPER_CLI_PASSWORD`, or local-only secrets in those files. `harper login` saves the CLI's login in `~/.harperdb`, outside the project. The workflow's deploys upload only what is committed, so env files that exist only on your machine stay out of them.
+Harper packs this directory for the upload without reading `.gitignore`, so `.env` goes to every node, where Next.js loads it when the app starts. `.env.local` and `.env.*.local` go too, unless your Harper version leaves them out. Don't keep deploy credentials, such as `HARPER_CLI_USERNAME` and `HARPER_CLI_PASSWORD`, or local-only secrets in those files. `harper login` saves the CLI's login in `~/.harperdb`, outside the project. The workflow's deploys upload what is committed plus the `.next` build, so env files that exist only on your machine stay out of them.
 
 ### Pull request previews
 
