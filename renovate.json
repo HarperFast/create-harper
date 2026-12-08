@@ -11,7 +11,7 @@
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
 	"lockFileMaintenance": { "enabled": false },
-	"constraints": { "npm": "^12.0.0" },
+	"constraints": { "npm": "^11" },
 	"packageRules": [
 		{
 			"groupName": "pin digests",
@@ -49,6 +49,12 @@
 			"matchPackageNames": ["eslint"],
 			"matchFileNames": ["template-nextjs/package.json", "template-nextjs-ts/package.json"],
 			"allowedVersions": "<10"
+		},
+		{
+			"description": "Hold the npm tool constraint on v11: npm 12 defaults allow-remote to none, and harper's uWebSockets.js GitHub-tarball dependency makes Renovate's lockfile regeneration fail with EALLOWREMOTE. Drop once harper fetches uWS from the registry.",
+			"matchDepNames": ["npm"],
+			"matchFileNames": ["renovate.json"],
+			"allowedVersions": "<12"
 		}
 	]
 }
