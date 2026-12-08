@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import spawn from 'cross-spawn';
+import { spawnSync } from 'cross-spawn';
 import fs from 'node:fs';
 import path from 'node:path';
 import { studioTemplateNames } from '../lib/constants/templates.js';
@@ -14,7 +14,7 @@ import { studioTemplateNames } from '../lib/constants/templates.js';
 			console.error('Please npm run templates:build-studio-templates before templates:publish-studio-templates');
 			process.exit(1);
 		}
-		const { status } = spawn.sync('npm', ['publish', '--provenance', '--access', 'public'], {
+		const { status } = spawnSync('npm', ['publish', '--provenance', '--access', 'public'], {
 			encoding: 'utf-8',
 			cwd: toTemplate,
 			stdio: 'inherit',
