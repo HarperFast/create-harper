@@ -99,10 +99,11 @@ describe('Integration tests', () => {
 			expect(pkgJson.scripts['deploy:setup-ci']).toBe(
 				`harper deploy setup=true provider=github-actions project=${projectName}`,
 			);
+			// A Next.js preview deploys a build too, so setup writes a workflow that builds each pull request.
 			expect(pkgJson.scripts['deploy:setup-previews']).toBe(
-				BUILD_BEFORE_DEPLOY_TEMPLATES.has(template)
-					? undefined
-					: `harper preview setup app=${projectName} write_workflow=true`,
+				`harper preview setup app=${projectName} write_workflow=true${
+					BUILD_BEFORE_DEPLOY_TEMPLATES.has(template) ? ' build=true' : ''
+				}`,
 			);
 			// Payload deploys need no clone credential; a private npm registry is set up by hand.
 			expect(pkgJson.scripts['deploy:setup']).toBeUndefined();
