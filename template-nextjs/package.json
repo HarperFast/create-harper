@@ -12,7 +12,8 @@
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"deploy": "next build && harper deploy project=your-component-name-here restart=rolling",
-		"deploy:setup-ci": "harper deploy setup=true provider=github-actions project=your-component-name-here"
+		"deploy:setup-ci": "harper deploy setup=true provider=github-actions project=your-component-name-here",
+		"deploy:setup-previews": "harper preview setup app=your-component-name-here write_workflow=true build=true"
 	},
 	"dependencies": {
 		"@harperfast/nextjs": "^2.2.3",
