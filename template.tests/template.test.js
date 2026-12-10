@@ -99,7 +99,6 @@ describe('Integration tests', () => {
 			expect(pkgJson.scripts['deploy:setup-ci']).toBe(
 				`harper deploy setup=true provider=github-actions project=${projectName}`,
 			);
-			// A Next.js preview deploys a build too, so setup writes a workflow that builds each pull request.
 			expect(pkgJson.scripts['deploy:setup-previews']).toBe(
 				`harper preview setup app=${projectName} write_workflow=true${
 					BUILD_BEFORE_DEPLOY_TEMPLATES.has(template) ? ' build=true' : ''
