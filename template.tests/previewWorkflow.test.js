@@ -12,9 +12,9 @@ const deployWorkflowPath = path.join('_github', 'workflows', 'deploy.yaml');
 
 const templates = fs.readdirSync(root)
 	.filter((name) => name.startsWith('template-') && fs.existsSync(path.join(root, name, deployWorkflowPath)))
-	.map((name) => name.slice('template-'.length));
-// A Next.js commit has no `.next`, and building on the cluster fails (HarperFast/nextjs#57, #58), so
-// these preview a build: Harper 5.5.0's setup writes a build workflow beside the preview workflow.
+	.map((name) => name.slice('template-'.length))
+	.sort();
+// A Next.js commit has no `.next`, and building on the cluster fails (HarperFast/nextjs#57, #58).
 const buildTemplates = templates.filter((name) => name.startsWith('nextjs'));
 
 const packageManagers = [['npm', '10.9.0'], ['pnpm', '11.17.0'], ['yarn', '4.9.1'], ['bun', '1.2.19'], [
@@ -111,8 +111,8 @@ describe('pull request previews', { timeout: 30_000 }, () => {
 		);
 	});
 
-	// Without build=true, setup writes a workflow that has the cluster fetch the commit, which has no
-	// `.next` to serve, and harper 5.5.0 refuses to write that one for a prebuilt Next.js app.
+	// For a prebuilt Next.js app, harper 5.5.0's setup refuses to write a starter until build= is given,
+	// and build=false writes one that deploys the commit, which has no `.next` to serve.
 	for (const template of buildTemplates) {
 		test(`${template} previews a build, since a commit has no .next to serve`, () => {
 			const project = scaffold(template, 'pnpm', '11.17.0', `${template}-build`);
