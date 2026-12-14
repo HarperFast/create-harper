@@ -38,7 +38,7 @@ jobs:
           # regressed that self-installer (lockfile integrity handling), breaking CI.
           # Pinning keeps CI reproducible and avoids auto-pulling an unvetted build.
           # Bump deliberately once a known-good newer version is verified.
-          version: 12.26.0
+          version: 12.29.0
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
